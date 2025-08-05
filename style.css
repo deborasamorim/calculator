@@ -1,0 +1,106 @@
+body {
+    /* Define o plano de fundo da página e centraliza o conteúdo */
+    background-color: #e6d7e9;
+    display: flex;
+    justify-content: center; /* Centraliza horizontalmente */
+    align-items: center; /* Centraliza verticalmente */
+    height: 100vh; /* Faz com que o corpo ocupe 100% da altura da tela */
+    margin: 0; /* Remove a margem padrão do corpo */
+}
+
+.calculator {
+    /* Estilos para o container da calculadora */
+    width: 320px; /* Largura fixa para a calculadora */
+    background-color: #333;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.display {
+    /* Estilos para o campo de exibição */
+    grid-column: 1 / -1; /* Faz o display ocupar todas as 4 colunas */
+    width: 100%;
+    height: 60px;
+    background-color: #444;
+    border: none;
+    color: #fff;
+    text-align: right;
+    padding: 10px;
+    font-size: 2em;
+    border-radius: 5px;
+    margin-bottom: 10px;
+}
+
+.buttons {
+    /* Estilos para a grade de botões */
+    grid-column: 1 / -1; /* Faz a div de botões ocupar todas as colunas */
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.button {
+    /* Estilos para cada botão */
+    width: 100%;
+    height: 60px;
+    font-size: 1.5em;
+    background-color: #555;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.button:hover {
+    background-color: #777;
+}
+
+/* Estilo especial para o botão de igual (=) */
+.button[onclick="calculate()"] {
+    background-color: #ff9500;
+}
+
+/* Estilo especial para o botão de limpar (C) */
+.button[onclick="clearDisplay()"] {
+    background-color: #d33c3c;
+}
+
+/* ... (Mantenha o CSS da Opção 1, mas mude a largura do .calculator) ... */
+
+.calculator {
+    /* ... (outros estilos) ... */
+   width: 500px; /* Ocupa 90% da largura da tela */
+    max-width: 400px; /* Limita a largura máxima para que não fique gigante em telas grandes */
+}
+
+.display {
+    /* ... (outros estilos) ... */
+    font-size: 1.8em; /* Ajuste o tamanho da fonte para telas menores */
+    height: 50px;
+}
+
+.button {
+    /* ... (outros estilos) ... */
+    height: 50px; /* Ajuste a altura dos botões para telas menores */
+    font-size: 1.2em;
+}
+
+/* Media Query para telas muito pequenas */
+@media (max-width: 400px) {
+    .calculator {
+        padding: 10px;
+    }
+    .display {
+        font-size: 1.5em;
+        height: 45px;
+    }
+    .button {
+        height: 45px;
+        font-size: 1em;
+    }
+}
